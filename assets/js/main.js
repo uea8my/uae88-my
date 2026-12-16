@@ -1,106 +1,108 @@
-
-// Mobile nav toggle
-const navToggle = document.querySelector('[data-nav-toggle]');
-const navMenu = document.querySelector('[data-nav-menu]');
-if(navToggle && navMenu){
-  navToggle.addEventListener('click', ()=>{
+const navToggle=document.querySelector('[data-nav-toggle]');
+const navMenu=document.querySelector('[data-nav-menu]');
+if(navToggle&&navMenu){
+  navToggle.addEventListener('click',()=>{
     navMenu.classList.toggle('open');
-    navMenu.style.display = navMenu.classList.contains('open') ? 'flex' : '';
-  })
+    if(navMenu.classList.contains('open')){
+      navMenu.style.display='flex';
+    }else{
+      navMenu.style.display='';
+    }
+  });
 }
 
-// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click', e=>{
-    const href = a.getAttribute('href');
-    if(href && href.startsWith('#')){
-      const el = document.querySelector(href);
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href&&href.startsWith('#')){
+      const el=document.querySelector(href);
       if(el){
         e.preventDefault();
-        el.scrollIntoView({behavior:'smooth', block:'start'});
+        el.scrollIntoView({behavior:'smooth',block:'start'});
       }
     }
-  })
-})
+  });
+});
 
-// Fake form submit
-const form = document.querySelector('#contact-form');
+const form=document.querySelector('#contact-form');
 if(form){
-  form.addEventListener('submit', (e)=>{
+  form.addEventListener('submit',e=>{
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    alert(`Thanks ${data.name || 'there'}! We'll reach out to ${data.email || 'your inbox'} soon.`);
+    const data=Object.fromEntries(new FormData(form).entries());
+    alert(`Thanks ${data.name||'there'}! We'll reply to ${data.email||'your inbox'} soon.`);
     form.reset();
   });
 }
 
-// Age-gate: show ONLY on home page (index.html or root) and once per session.
-// Closes on Yes/No and stays on the page.
-(function(){
-  const path = window.location.pathname;
-  const isHome = /(^\/$|index\.html$)/.test(path);
-  if(!isHome) return;
-  if(sessionStorage.getItem('ageGateShown') === '1') return;
-  sessionStorage.setItem('ageGateShown', '1');
+if((window.location.pathname||'').toLowerCase().endsWith('lander.html')){
+  const popupStyles=document.createElement('style');
+  popupStyles.textContent=`
+    .modal { background:#202729; color:#f3f4f4; border-color:rgba(255,255,255,.16); }
+    .modal p { color:#c3cbcc; }
+    .modal .btn { background:#00b894; color:#fff; }
+    .modal .btn.ghost { background:transparent; color:#e5e7eb; border-color:rgba(255,255,255,.24); }
+  `;
+  document.head.appendChild(popupStyles);
+}
 
-  const bd = document.createElement('div');
-  bd.className = 'modal-backdrop';
-  bd.innerHTML = `
-    <div class="modal">
-      <h3>We use Cookies</h3>
-      <p>By selecting "Yes, Accept" you acknowledge our Cookie Policy and confirm that you have reviewed our Privacy Policy.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" id="age-yes">Yes, Accept</button>
-        <button class="btn ghost" id="age-no">Close</button>
-      </div>
-    </div>`;
-  document.body.appendChild(bd);
-  bd.style.display = 'flex';
+// (function(){
+//   const path=window.location.pathname;
+//   const isHome=/(^\/$|index\.html$)/.test(path);
+//   if(!isHome)return;
+//   if(sessionStorage.getItem('sl_age_shown')==='1')return;
+//   sessionStorage.setItem('sl_age_shown','1');
 
-  function closeGate(){ 
-    bd.style.display = 'none'; 
-    bd.remove(); 
-  }
+//   const bd=document.createElement('div');
+//   bd.className='modal-backdrop';
+//   bd.innerHTML=`<div class="modal">
+//     <h3>Are you 18+?</h3>
+//     <p>Please confirm to continue.</p>
+//     <div style="display:flex;gap:10px;flex-wrap:wrap">
+//       <button class="btn" id="age-yes">Yes</button>
+//       <button class="btn ghost" id="age-no">No</button>
+//     </div>
+//   </div>`;
+//   document.body.appendChild(bd);
+//   bd.style.display='flex';
 
-  // ✅ Redirect when "Yes" is clicked
-  bd.querySelector('#age-yes').addEventListener('click', function(){
-    window.location.href = "index.html"; // change to your target page
-  });
+//   function close(){
+//     bd.style.display='none';
+//     bd.remove();
+//   }
 
-  // ✅ Just close modal when "No" is clicked
-  bd.querySelector('#age-no').addEventListener('click', closeGate);
+//   const yes=bd.querySelector('#age-yes');
+//   const no=bd.querySelector('#age-no');
+//   if(yes) yes.addEventListener('click',close);
+//   if(no) no.addEventListener('click',close);
+// })();
 
-})();
+// (function(){
+//   const path=window.location.pathname;
+//   const isHome=/(^\/$|lander\.html$)/.test(path);
+//   if(!isHome)return;
+//   if(sessionStorage.getItem('sl_age_shown')==='1')return;
+//   sessionStorage.setItem('sl_age_shown','1');
 
+//   const bd=document.createElement('div');
+//   bd.className='modal-backdrop';
+//   bd.innerHTML=`<div class="modal">
+//     <h3>Are you 18+?</h3>
+//     <p>Please confirm to continue.</p>
+//     <div style="display:flex;gap:10px;flex-wrap:wrap">
+//       <button class="btn" id="age-yes">Yes</button>
+//       <button class="btn ghost" id="age-no">No</button>
+//     </div>
+//   </div>`;
+//   document.body.appendChild(bd);
+//   bd.style.display='flex';
 
-(function(){
-  const path = window.location.pathname;
-  const isHome = /(^\/$|lander\.html$)/.test(path);
-  if(!isHome) return;
+//   function close(){
+//     bd.style.display='none';
+//     bd.remove();
+//   }
 
-  const bd = document.createElement('div');
-  bd.className = 'modal-backdrop';
-  bd.innerHTML = `
-    <div class="modal">
-      <h3>We use Cookies</h3>
-      <p>By selecting "Yes, Accept" you acknowledge our Cookie Policy and confirm that you have reviewed our Privacy Policy.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" id="age-yes">Yes, Accept</button>
-        <button class="btn ghost" id="age-no">Close</button>
-      </div>
-    </div>`;
-  document.body.appendChild(bd);
-  bd.style.display='flex';
-
-  function closeGate(){ bd.style.display='none'; bd.remove(); }  
-  // ✅ Redirect when "Yes" is clicked
-  bd.querySelector('#age-yes').addEventListener('click', function(){
-    window.location.href = "https://brightorio.site/"; // change to your target page
-  });
-
-  // ✅ Just close modal when "No" is clicked
-  bd.querySelector('#age-no').addEventListener('click', function(){
-    window.location.href = "https://brightorio.site/"; // change to your target page
-  });
-})();
-
+//   const yes=bd.querySelector('#age-yes');
+//   const no=bd.querySelector('#age-no');
+//   if(yes) yes.addEventListener('click',close);
+//   if(no) no.addEventListener('click',close);
+// })();

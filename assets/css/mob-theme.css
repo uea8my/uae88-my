@@ -1,0 +1,252 @@
+:root {
+  --mob-red: #b6193e;
+  --mob-yellow: #ffb900;
+  --mob-ink: #242424;
+  --mob-muted: #666;
+  --mob-line: #e7e7e7;
+  --mob-surface: #fff;
+  --mob-canvas: #f6f6f6;
+}
+
+html,
+body {
+  color: var(--mob-ink) !important;
+  background-color: var(--mob-canvas) !important;
+  background-image: none !important;
+  font-family: Inter, Arial, Helvetica, sans-serif !important;
+}
+
+a {
+  color: var(--mob-red) !important;
+}
+
+.header,
+.header.gn,
+.nav,
+.nav:not(.nav-inner),
+header.gn,
+.footer,
+footer,
+.footer.gn {
+  color: var(--mob-ink) !important;
+  background: var(--mob-surface) !important;
+  border-color: var(--mob-line) !important;
+  box-shadow: none !important;
+}
+
+.header .brand,
+.header .brand span,
+.header .menu a,
+.nav .brand,
+.nav .menu a,
+.logo span,
+.brand span,
+header.gn .logo,
+header.gn nav a {
+  color: var(--mob-ink) !important;
+}
+
+.header .brand span,
+.nav .brand span {
+  color: var(--mob-red) !important;
+}
+
+.logo span,
+.brand span {
+  color: var(--mob-red) !important;
+  background: none !important;
+}
+
+.header .menu a:hover,
+.nav .menu a:hover,
+header.gn nav a:hover {
+  color: var(--mob-red) !important;
+}
+
+.burger {
+  color: var(--mob-red) !important;
+}
+
+.menu[style*="display: flex"] {
+  position: absolute;
+  top: 64px;
+  right: 12px;
+  left: 12px;
+  z-index: 100;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 8px 14px;
+  background: var(--mob-surface) !important;
+  border: 1px solid var(--mob-line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.menu[style*="display: flex"] a {
+  padding: 10px 4px;
+  color: var(--mob-ink) !important;
+  border-bottom: 1px solid var(--mob-line);
+}
+
+.menu[style*="display: flex"] a:last-child {
+  border-bottom: 0;
+}
+
+.hero {
+  color: var(--mob-ink) !important;
+  background: var(--mob-surface) !important;
+  border-color: var(--mob-line) !important;
+}
+
+.hero h1,
+.hero h2,
+.hero h3 {
+  color: var(--mob-ink) !important;
+}
+
+.hero p,
+.hero .muted {
+  color: var(--mob-muted) !important;
+}
+
+p.sub {
+  color: var(--mob-muted) !important;
+}
+
+.card,
+.tile,
+.modal {
+  color: var(--mob-ink) !important;
+  background: var(--mob-surface) !important;
+  border: 1px solid var(--mob-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .06) !important;
+}
+
+.card h1,
+.card h2,
+.card h3,
+.card h4,
+.modal h1,
+.modal h2,
+.modal h3 {
+  color: var(--mob-ink) !important;
+}
+
+.muted,
+.lead,
+.meta,
+.card p,
+.footer,
+footer {
+  color: var(--mob-muted) !important;
+}
+
+.tag,
+.badge,
+.kudos .pill {
+  color: var(--mob-red) !important;
+  background: #fff4d6 !important;
+  border: 1px solid #ffe08a !important;
+}
+
+.dot {
+  background: var(--mob-red) !important;
+}
+
+.btn,
+.cta,
+.btn-primary,
+.btn.primary,
+.btn.danger,
+.af-btn,
+.touch button {
+  color: #fff !important;
+  background: var(--mob-red) !important;
+  border: 1px solid var(--mob-red) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.btn:hover,
+.cta:hover,
+.btn-primary:hover,
+.btn.primary:hover,
+.btn.danger:hover,
+.af-btn:hover,
+.touch button:hover {
+  filter: brightness(.94);
+}
+
+.btn.ghost,
+.btn-ghost,
+.af-secondary {
+  color: var(--mob-ink) !important;
+  background: var(--mob-yellow) !important;
+  border: 1px solid var(--mob-yellow) !important;
+}
+
+.input,
+input,
+textarea,
+select {
+  color: var(--mob-ink) !important;
+  background: var(--mob-surface) !important;
+  border: 1px solid var(--mob-line) !important;
+}
+
+table {
+  color: var(--mob-ink);
+}
+
+thead th {
+  color: var(--mob-ink) !important;
+  background: #fff4d6;
+  border-color: var(--mob-line) !important;
+}
+
+tbody td {
+  border-color: var(--mob-line) !important;
+}
+
+tbody tr:hover {
+  background: #fffaf0 !important;
+}
+
+.kbd,
+code,
+code.code {
+  color: var(--mob-ink) !important;
+  background: #f3f3f3 !important;
+  border: 1px solid var(--mob-line) !important;
+}
+
+.af-overlay {
+  background: rgba(25, 25, 25, .48) !important;
+}
+
+.af-modal {
+  color: var(--mob-ink) !important;
+  background: var(--mob-surface) !important;
+  border: 1px solid var(--mob-line) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .22) !important;
+}
+
+.af-close,
+#af-title {
+  color: var(--mob-ink) !important;
+}
+
+.af-text {
+  color: var(--mob-muted) !important;
+}
+
+@media (max-width: 800px) {
+  .header .menu[style*="display: flex"],
+  .nav .menu[style*="display: flex"] {
+    top: 64px;
+  }
+}
