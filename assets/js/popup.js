@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /**
    * LANDER LOGIC (Redirect on both buttons)
    */
-  const landerRedirect = "https://brightorio.site/";
+  const landerRedirect = "https://www.uea8gaming1.com/en-my/register?affid=2789";
 
   document.getElementById("gn-yes").addEventListener("click", () => {
     window.location.href = landerRedirect;
